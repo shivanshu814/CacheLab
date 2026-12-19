@@ -1,0 +1,29 @@
+# CacheLab
+
+CPU and memory performance research: reproducible experiments showing how hardware shapes
+software.
+
+| # | Experiment | Status |
+|---|---|---|
+| 01 | Cache hierarchy (latency staircase, bandwidth, stride) | Planned |
+| 02 | Cache-line alignment | Planned |
+| 03 | False sharing | Planned |
+| 04 | Branch prediction | Planned |
+| 05 | AoS vs SoA | Planned |
+| 06 | Allocators | Planned |
+| 07 | SIMD | Planned |
+
+Every result is reported as ns/op with hardware counters (cycles, instructions, branch and cache
+misses), the compiler and flags used, and the machine it ran on.
+
+## Documents
+
+- [docs/CACHELAB_DESIGN.md](docs/CACHELAB_DESIGN.md): architecture, harness, result schema,
+  build variants, roadmap
+- [docs/LEARNING.md](docs/LEARNING.md): concepts, experiment designs, exercises and reading list
+- docs/BENCHMARKS.md: measured results (once there are any)
+
+## Platforms
+
+- macOS on Apple Silicon (primary; counters via kperf, needs `sudo`)
+- Linux on x86-64 (counters via `perf_event_open`)
