@@ -12,6 +12,7 @@ include(GoogleTest)
 add_executable(cachelab_tests
     test_bench.cpp
     test_cli.cpp
+    test_counters.cpp
     test_json.cpp
     test_memory.cpp
     test_random.cpp

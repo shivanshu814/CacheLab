@@ -44,3 +44,22 @@ jobs:
         run: cmake --build --preset ${{ matrix.preset }}
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+
+  counters-linux:
+    name: counters / ubuntu-24.04 / perf_event
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CXX: g++-14
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Allow user-space counting
+        run: sudo sysctl -w kernel.perf_event_paranoid=1
+      - name: Build
+        run: cmake --preset release-O3 -DCMAKE_COMPILE_WARNING_AS_ERROR=ON && cmake --build --preset release-O3
+      - name: Counter tests
+        run: ctest --preset release-O3 -R Counters --verbose
+      - name: Counted run
+        run: ./build/release-O3/experiments/cachelab --filter 00_noop --counters core,branch --reps 5
