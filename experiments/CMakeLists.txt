@@ -17,6 +17,7 @@ function(cachelab_experiment dir)
 endfunction()
 
 cachelab_experiment(00_noop)
+cachelab_experiment(01_cache_hierarchy)
 
 set(all_objects "")
 foreach(exp IN LISTS CACHELAB_EXPERIMENTS)

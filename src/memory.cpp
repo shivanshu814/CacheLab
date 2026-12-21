@@ -4,6 +4,8 @@
 
 #if defined(__linux__)
 #include <sys/mman.h>
+#elif defined(__APPLE__)
+#include <sys/sysctl.h>
 #endif
 
 namespace cachelab {
@@ -12,6 +14,20 @@ std::size_t page_size() noexcept {
     static const std::size_t size = [] {
         const long v = sysconf(_SC_PAGESIZE);
         return v > 0 ? static_cast<std::size_t>(v) : std::size_t{4096};
+    }();
+    return size;
+}
+
+std::size_t cache_line_size() noexcept {
+    static const std::size_t size = [] {
+        long v = 0;
+#if defined(__APPLE__)
+        std::size_t len = sizeof v;
+        if (sysctlbyname("hw.cachelinesize", &v, &len, nullptr, 0) != 0) v = 0;
+#elif defined(_SC_LEVEL1_DCACHE_LINESIZE)
+        v = sysconf(_SC_LEVEL1_DCACHE_LINESIZE);
+#endif
+        return v > 0 ? static_cast<std::size_t>(v) : std::size_t{64};
     }();
     return size;
 }

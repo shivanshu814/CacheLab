@@ -12,6 +12,9 @@ namespace cachelab {
 
 std::size_t page_size() noexcept;
 
+// L1 data cache line size reported by the OS: 128 on Apple Silicon, 64 on most x86-64.
+std::size_t cache_line_size() noexcept;
+
 // Asks the kernel for transparent huge pages where supported (Linux); no-op elsewhere.
 void advise_huge_pages(void* data, std::size_t bytes) noexcept;
 

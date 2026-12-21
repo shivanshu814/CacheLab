@@ -14,6 +14,13 @@ TEST(Memory, PageSizeIsAPowerOfTwo) {
     EXPECT_EQ(p & (p - 1), 0u);
 }
 
+TEST(Memory, CacheLineIsAPowerOfTwo) {
+    const auto line = cachelab::cache_line_size();
+    EXPECT_GE(line, 32u);
+    EXPECT_LE(line, 256u);
+    EXPECT_EQ(line & (line - 1), 0u);
+}
+
 TEST(Memory, DefaultAlignmentIsThePage) {
     AlignedBuffer<std::uint64_t> buf(1000);
     EXPECT_EQ(reinterpret_cast<std::uintptr_t>(buf.data()) % cachelab::page_size(), 0u);
