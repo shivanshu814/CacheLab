@@ -79,11 +79,11 @@ std::uint64_t branchless_pass(const Data& d) {
     return sum;
 }
 
-// One op is one element; n ops run whole passes, rounded up.
+// One op is one element; n is a multiple of kElements, so a run is whole passes.
 template <std::uint64_t (*Pass)(const Data&)>
 void run_passes(State& s, std::uint64_t n) {
     auto& d = s.fixture<Data>();
-    const std::uint64_t passes = (n + kElements - 1) / kElements;
+    const std::uint64_t passes = n / kElements;
     std::uint64_t sum = 0;
     for (std::uint64_t p = 0; p < passes; ++p) {
         sum = Pass(d);
@@ -92,6 +92,8 @@ void run_passes(State& s, std::uint64_t n) {
     d.last = sum;
     d.passes += passes;
 }
+
+std::uint64_t pass_ops(const State&) { return kElements; }
 
 bool check(State& s) {
     const auto& d = s.fixture<Data>();
@@ -105,6 +107,7 @@ CACHELAB_BENCH("threshold/branchy")
     .sweep("taken_pct", linear_range(0, 100, 10))
     .counters({CounterGroup::core, CounterGroup::branch})
     .setup([](State& s) { s.emplace_fixture<Data>(make_threshold_data(s.param("taken_pct"), s.param("sorted") == 1)); })
+    .ops_granularity(pass_ops)
     .run(run_passes<branchy_pass>)
     .validate(check);
 
@@ -113,6 +116,7 @@ CACHELAB_BENCH("threshold/branchless")
     .sweep("taken_pct", linear_range(0, 100, 10))
     .counters({CounterGroup::core, CounterGroup::branch})
     .setup([](State& s) { s.emplace_fixture<Data>(make_threshold_data(s.param("taken_pct"), s.param("sorted") == 1)); })
+    .ops_granularity(pass_ops)
     .run(run_passes<branchless_pass>)
     .validate(check);
 
@@ -122,5 +126,6 @@ CACHELAB_BENCH("pattern/period")
     .sweep("period", pow2_range(2, 1 << 15))
     .counters({CounterGroup::core, CounterGroup::branch})
     .setup([](State& s) { s.emplace_fixture<Data>(make_period_data(s.size_param("period"))); })
+    .ops_granularity(pass_ops)
     .run(run_passes<branchy_pass>)
     .validate(check);
