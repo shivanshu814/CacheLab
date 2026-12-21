@@ -37,16 +37,18 @@ std::uint64_t time_run(const Case& c, State& s, std::uint64_t n) {
     return now_ns() - t0;
 }
 
+std::uint64_t ops_limit(std::uint64_t granularity, std::uint64_t max_ops) {
+    return std::max(granularity, max_ops / granularity * granularity);
+}
+
 // Grows n until one run of n ops lasts at least min_time_ns. The runs double as warm-up.
-std::uint64_t calibrate(const Case& c, State& s, std::uint64_t min_time_ns) {
-    std::uint64_t n = 1;
+std::uint64_t calibrate(const Case& c, State& s, std::uint64_t min_time_ns, std::uint64_t granularity) {
+    const std::uint64_t limit = ops_limit(granularity, c.max_ops());
+    std::uint64_t n = granularity;
     while (true) {
         const std::uint64_t dt = time_run(c, s, n);
-        if (dt >= min_time_ns || n >= c.max_ops()) return n;
-        double factor = dt > 0 ? 1.25 * static_cast<double>(min_time_ns) / static_cast<double>(dt) : 16.0;
-        factor = std::clamp(factor, 2.0, 16.0);
-        const double next = std::ceil(static_cast<double>(n) * factor);
-        n = next >= static_cast<double>(c.max_ops()) ? c.max_ops() : static_cast<std::uint64_t>(next);
+        if (dt >= min_time_ns || n >= limit) return n;
+        n = detail::next_calibration_ops(n, dt, min_time_ns, granularity, c.max_ops());
     }
 }
 
@@ -54,7 +56,8 @@ PointResult measure(const Case& c, State& s, const RunOptions& o, CounterBackend
     PointResult r;
     const double min_time_ms = o.quick ? std::min(o.min_time_ms, 1.0) : o.min_time_ms;
     r.reps = o.quick ? std::min(o.reps, 2) : o.reps;
-    r.n = calibrate(c, s, static_cast<std::uint64_t>(min_time_ms * 1e6));
+    const std::uint64_t granularity = c.granularity_fn() ? std::max<std::uint64_t>(1, c.granularity_fn()(s)) : 1;
+    r.n = calibrate(c, s, static_cast<std::uint64_t>(min_time_ms * 1e6), granularity);
 
     std::vector<CounterGroup> groups;
     if (counters_live) groups = o.counters_auto ? c.counter_groups() : o.counter_groups;
@@ -261,5 +264,20 @@ int run(const RunOptions& o) {
     }
     return failed ? 1 : 0;
 }
+
+namespace detail {
+
+std::uint64_t next_calibration_ops(std::uint64_t n, std::uint64_t elapsed_ns, std::uint64_t min_time_ns,
+                                   std::uint64_t granularity, std::uint64_t max_ops) {
+    if (granularity == 0) granularity = 1;
+    const std::uint64_t limit = ops_limit(granularity, max_ops);
+    double factor = elapsed_ns > 0 ? 1.25 * static_cast<double>(min_time_ns) / static_cast<double>(elapsed_ns) : 16.0;
+    factor = std::clamp(factor, 2.0, 16.0);
+    const double next = std::ceil(static_cast<double>(n) * factor / static_cast<double>(granularity)) *
+                        static_cast<double>(granularity);
+    return next >= static_cast<double>(limit) ? limit : static_cast<std::uint64_t>(next);
+}
+
+}  // namespace detail
 
 }  // namespace cachelab

@@ -16,6 +16,7 @@ add_executable(cachelab_tests
     test_json.cpp
     test_memory.cpp
     test_random.cpp
+    test_runner.cpp
     test_stats.cpp
     test_thread_pool.cpp
     test_timer.cpp

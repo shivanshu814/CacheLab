@@ -35,8 +35,11 @@ if(CACHELAB_NO_VECTORIZE)
         list(APPEND CACHELAB_VARIANT_FLAGS -fno-tree-vectorize)
     endif()
 endif()
+# Fast math applies to experiment code only: the harness relies on IEEE NaN and infinity for
+# missing counters and statistics.
+set(CACHELAB_KERNEL_FLAGS "")
 if(CACHELAB_FAST_MATH)
-    list(APPEND CACHELAB_VARIANT_FLAGS -ffast-math)
+    list(APPEND CACHELAB_KERNEL_FLAGS -ffast-math)
 endif()
 if(CACHELAB_LTO)
     list(APPEND CACHELAB_VARIANT_FLAGS -flto)
@@ -49,13 +52,16 @@ add_library(cachelab_variant INTERFACE)
 target_compile_options(cachelab_variant INTERFACE ${CACHELAB_VARIANT_FLAGS})
 target_link_options(cachelab_variant INTERFACE ${CACHELAB_VARIANT_FLAGS})
 
+add_library(cachelab_kernel_flags INTERFACE)
+target_compile_options(cachelab_kernel_flags INTERFACE ${CACHELAB_KERNEL_FLAGS})
+
 add_library(cachelab_warnings INTERFACE)
 target_compile_options(cachelab_warnings INTERFACE
     -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion)
 
 string(TOUPPER "${CMAKE_BUILD_TYPE}" CACHELAB_BUILD_TYPE_UPPER)
 string(JOIN " " CACHELAB_FLAGS_STRING
-    ${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${CACHELAB_BUILD_TYPE_UPPER}} ${CACHELAB_VARIANT_FLAGS})
+    ${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${CACHELAB_BUILD_TYPE_UPPER}} ${CACHELAB_VARIANT_FLAGS} ${CACHELAB_KERNEL_FLAGS})
 string(STRIP "${CACHELAB_FLAGS_STRING}" CACHELAB_FLAGS_STRING)
 
 set(CACHELAB_GENERATED_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)

@@ -71,6 +71,7 @@ using SetupFn = std::function<void(State&)>;
 using RunFn = std::function<void(State&, std::uint64_t n)>;
 using ValidateFn = std::function<bool(State&)>;
 using BytesFn = std::function<double(const State&)>;
+using GranularityFn = std::function<std::uint64_t(const State&)>;
 
 // One benchmark: run(state, n) performs n operations and is timed as a whole.
 class Case {
@@ -89,6 +90,9 @@ public:
     Case& counters(std::vector<CounterGroup> groups) { groups_ = std::move(groups); return *this; }
     // Upper bound on n for one sample, for cases whose memory grows with n.
     Case& max_ops(std::uint64_t n) { max_ops_ = n; return *this; }
+    // Every n given to run is a multiple of this, for cases whose work comes in whole units such
+    // as passes over an array, so the reported time per op divides by the ops really done.
+    Case& ops_granularity(GranularityFn fn) { granularity_ = std::move(fn); return *this; }
 
     const std::string& experiment() const noexcept { return experiment_; }
     const std::string& name() const noexcept { return name_; }
@@ -103,6 +107,7 @@ public:
     const BytesFn& bytes_fn() const noexcept { return bytes_; }
     const std::vector<CounterGroup>& counter_groups() const noexcept { return groups_; }
     std::uint64_t max_ops() const noexcept { return max_ops_; }
+    const GranularityFn& granularity_fn() const noexcept { return granularity_; }
 
 private:
     std::string experiment_;
@@ -115,6 +120,7 @@ private:
     BytesFn bytes_;
     std::vector<CounterGroup> groups_{CounterGroup::core};
     std::uint64_t max_ops_ = std::uint64_t{1} << 40;
+    GranularityFn granularity_;
 };
 
 class Registry {
