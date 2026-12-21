@@ -20,6 +20,7 @@ cachelab_experiment(00_noop)
 cachelab_experiment(01_cache_hierarchy)
 cachelab_experiment(02_line_alignment)
 cachelab_experiment(03_false_sharing)
+cachelab_experiment(04_branch_prediction)
 
 set(all_objects "")
 foreach(exp IN LISTS CACHELAB_EXPERIMENTS)
