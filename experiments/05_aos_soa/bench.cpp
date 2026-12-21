@@ -14,10 +14,12 @@ namespace {
 
 constexpr int kFields = 16;  // 16 floats: one 64-byte particle
 constexpr int kLanes = 8;    // particles per AoSoA block
-constexpr float kDt = 0.001f;
+// dt is a power of two and inputs are multiples of 1/1024, so every v * dt is exact and fused or
+// separate multiply-adds round alike: the self-check stays bit-exact under -ffast-math.
+constexpr float kDt = 1.0f / 1024;
 
 float initial(std::size_t i, int field) noexcept {
-    return static_cast<float>((i * kFields + static_cast<std::size_t>(field)) % 1000) * 0.001f;
+    return static_cast<float>((i * kFields + static_cast<std::size_t>(field)) % 1024) / 1024;
 }
 
 // The update touching F fields: F == 1 bumps field 0, otherwise each of the first F/2 fields
