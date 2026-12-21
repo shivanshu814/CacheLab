@@ -22,13 +22,9 @@ std::vector<std::int64_t> thread_counts() {
     return out;
 }
 
-std::vector<std::int64_t> qos_classes() {
-#if defined(__APPLE__)
-    return {0, 1};  // 1 runs every thread at background QoS, which keeps them on E-cores
-#else
-    return {0};
-#endif
-}
+// A run's ops per thread come in multiples of this, so waking the pool is a negligible part of
+// even the shortest sample.
+constexpr std::uint64_t kMinOpsPerRun = 1 << 18;
 
 using Slot = std::atomic<std::uint64_t>;
 static_assert(sizeof(Slot) == 8 && std::atomic<std::uint64_t>::is_always_lock_free);
@@ -41,16 +37,14 @@ struct Counters {
     std::size_t pad;
     std::uint64_t per_thread_total = 0;
 
-    Counters(unsigned threads, std::size_t pad_bytes, Qos qos)
-        : pool(threads, qos), buf(threads * pad_bytes + 256, 256), pad(pad_bytes) {
+    Counters(unsigned threads, std::size_t pad_bytes)
+        : pool(threads), buf(threads * pad_bytes + 256, 256), pad(pad_bytes) {
         for (unsigned i = 0; i < threads; ++i) ::new (static_cast<void*>(slot_ptr(i))) Slot(0);
     }
 
     std::byte* slot_ptr(unsigned i) noexcept { return buf.data() + i * pad; }
     Slot& slot(unsigned i) noexcept { return *std::launder(reinterpret_cast<Slot*>(slot_ptr(i))); }
 };
-
-Qos qos_of(const State& s) { return s.param("background") == 1 ? Qos::background : Qos::interactive; }
 
 }  // namespace
 
@@ -59,22 +53,19 @@ Qos qos_of(const State& s) { return s.param("background") == 1 ? Qos::background
 CACHELAB_BENCH("private/increment")
     .sweep("threads", thread_counts())
     .sweep("pad", {8, 64, 128})
-    .sweep("background", qos_classes())
+    .ops_granularity([](const State&) { return kMinOpsPerRun; })
     .counters({CounterGroup::core, CounterGroup::mem})
     .setup([](State& s) {
-        s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), s.size_param("pad"), qos_of(s));
+        s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), s.size_param("pad"));
     })
     .run([](State& s, std::uint64_t n) {
         auto& c = s.fixture<Counters>();
-        const bool background = qos_of(s) == Qos::background;
-        if (background) apply_qos(Qos::background);
         c.pool.run([&](unsigned i) {
             Slot& slot = c.slot(i);
             for (std::uint64_t k = 0; k < n; ++k) {
                 slot.store(slot.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
             }
         });
-        if (background) apply_qos(Qos::interactive);
         c.per_thread_total += n;
     })
     .validate([](State& s) {
@@ -90,20 +81,17 @@ CACHELAB_BENCH("private/increment")
 CACHELAB_BENCH("private/atomic-add")
     .sweep("threads", thread_counts())
     .sweep("pad", {8, 64, 128})
-    .sweep("background", qos_classes())
+    .ops_granularity([](const State&) { return kMinOpsPerRun; })
     .counters({CounterGroup::core, CounterGroup::mem})
     .setup([](State& s) {
-        s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), s.size_param("pad"), qos_of(s));
+        s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), s.size_param("pad"));
     })
     .run([](State& s, std::uint64_t n) {
         auto& c = s.fixture<Counters>();
-        const bool background = qos_of(s) == Qos::background;
-        if (background) apply_qos(Qos::background);
         c.pool.run([&](unsigned i) {
             Slot& slot = c.slot(i);
             for (std::uint64_t k = 0; k < n; ++k) slot.fetch_add(1, std::memory_order_relaxed);
         });
-        if (background) apply_qos(Qos::interactive);
         c.per_thread_total += n;
     })
     .validate([](State& s) {
@@ -117,18 +105,15 @@ CACHELAB_BENCH("private/atomic-add")
 // True sharing for contrast: every thread does an atomic add on the same counter.
 CACHELAB_BENCH("shared/atomic-add")
     .sweep("threads", thread_counts())
-    .sweep("background", qos_classes())
+    .ops_granularity([](const State&) { return kMinOpsPerRun; })
     .counters({CounterGroup::core, CounterGroup::mem})
-    .setup([](State& s) { s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), 128, qos_of(s)); })
+    .setup([](State& s) { s.emplace_fixture<Counters>(static_cast<unsigned>(s.param("threads")), 128); })
     .run([](State& s, std::uint64_t n) {
         auto& c = s.fixture<Counters>();
-        const bool background = qos_of(s) == Qos::background;
-        if (background) apply_qos(Qos::background);
         c.pool.run([&](unsigned) {
             Slot& shared = c.slot(0);
             for (std::uint64_t k = 0; k < n; ++k) shared.fetch_add(1, std::memory_order_relaxed);
         });
-        if (background) apply_qos(Qos::interactive);
         c.per_thread_total += n;
     })
     .validate([](State& s) {
