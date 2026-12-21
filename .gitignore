@@ -4,3 +4,4 @@ build/
 benchmark
 *.csv
 !docs/results/*.csv
+__pycache__/

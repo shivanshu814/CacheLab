@@ -23,6 +23,18 @@ misses), the compiler and flags used, and the machine it ran on.
 - [docs/LEARNING.md](docs/LEARNING.md): concepts, experiment designs, exercises and reading list
 - docs/BENCHMARKS.md: measured results (once there are any)
 
+## Running everything
+
+```sh
+scripts/run_all.sh --sudo                 # every variant; sudo only for the runs, for kperf counters
+scripts/plot.py results/<machine>/<date>/release-O3          # SVG charts into docs/img
+scripts/compare.py results/.../release-O3-novec results/.../release-O3   # markdown diff table
+scripts/dump_asm.sh release-O3-fastmath 07_simd 'autovec::sum'           # what the compiler made
+```
+
+For stable numbers on a laptop: plug in, turn Low Power Mode off, close other apps. Every result
+records the power state, so a run on battery is visible in the data.
+
 ## Platforms
 
 - macOS on Apple Silicon (primary; counters via kperf, needs `sudo`)
