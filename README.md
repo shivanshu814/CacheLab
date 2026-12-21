@@ -5,13 +5,13 @@ software.
 
 | # | Experiment | Status |
 |---|---|---|
-| 01 | Cache hierarchy (latency staircase, bandwidth, stride) | Planned |
-| 02 | Cache-line alignment | Planned |
-| 03 | False sharing | Planned |
-| 04 | Branch prediction | Planned |
-| 05 | AoS vs SoA | Planned |
-| 06 | Allocators | Planned |
-| 07 | SIMD | Planned |
+| 01 | [Cache hierarchy (latency staircase, bandwidth, stride)](experiments/01_cache_hierarchy) | Implemented; full results pending |
+| 02 | [Cache-line alignment](experiments/02_line_alignment) | Implemented; full results pending |
+| 03 | [False sharing](experiments/03_false_sharing) | Implemented; full results pending |
+| 04 | [Branch prediction](experiments/04_branch_prediction) | Implemented; full results pending |
+| 05 | [AoS vs SoA](experiments/05_aos_soa) | Implemented; full results pending |
+| 06 | [Allocators](experiments/06_allocators) | Implemented; full results pending |
+| 07 | [SIMD](experiments/07_simd) | Implemented; full results pending |
 
 Every result is reported as ns/op with hardware counters (cycles, instructions, branch and cache
 misses), the compiler and flags used, and the machine it ran on.
@@ -28,13 +28,3 @@ misses), the compiler and flags used, and the machine it ran on.
 - macOS on Apple Silicon (primary; counters via kperf, needs `sudo`)
 - Linux on x86-64 (counters via `perf_event_open`)
 
-## Prototype
-
-`main.cpp` is an early, standalone SIMD prototype (experiment 07): a NEON vector add over
-10 million floats on a lock-free persistent thread pool, reporting min, median, p95 and effective
-bandwidth for 1, 2, 4, 8 and all cores. It will move into the experiment harness once that exists.
-
-```sh
-clang++ -std=c++20 -O3 -Wall -Wextra -Wpedantic main.cpp -o benchmark
-./benchmark
-```

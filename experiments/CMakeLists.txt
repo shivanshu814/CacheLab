@@ -23,6 +23,7 @@ cachelab_experiment(03_false_sharing)
 cachelab_experiment(04_branch_prediction)
 cachelab_experiment(05_aos_soa)
 cachelab_experiment(06_allocators)
+cachelab_experiment(07_simd)
 
 set(all_objects "")
 foreach(exp IN LISTS CACHELAB_EXPERIMENTS)
