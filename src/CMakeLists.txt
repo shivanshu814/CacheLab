@@ -9,6 +9,7 @@ add_library(cachelab
     random.cpp
     runner.cpp
     stats.cpp
+    thread_pool.cpp
     timer.cpp
 )
 if(APPLE)

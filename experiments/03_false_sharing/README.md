@@ -1,0 +1,38 @@
+# 03 False sharing
+
+## Hypothesis
+
+Each core caches whole lines. If two threads write different variables that sit in the same line,
+every write has to take the line away from the other core. The threads never share data, but they
+still pay for coherence traffic. With each counter on its own line, adding threads should not slow
+any of them down. Packed into one line, the cost per increment should grow with the number of
+threads and could approach that of a truly shared atomic.
+
+## Method
+
+| Case | One op | Sweep | Counters |
+|---|---|---|---|
+| `private/increment` | one plain increment (relaxed load and store) by every thread at once, each on its own counter | threads 1, 2, 4, 8, all; pad 8, 64, 128 bytes; background QoS 0/1 (macOS) | core, mem |
+| `private/atomic-add` | one relaxed `fetch_add` by every thread, each on its own counter | same as above | core, mem |
+| `shared/atomic-add` | one `fetch_add` by every thread on a single counter (true sharing) | threads; background QoS 0/1 (macOS) | core, mem |
+
+- **Threads.** They come from a persistent pool, and the calling thread does slot 0's work. Starting a sample costs a wake-up, not a thread creation.
+- **Placement.** Workers are pinned to CPU `i` on Linux. On macOS they run at interactive QoS (P-cores) or background QoS (E-cores).
+- **Padding.** A pad of 8 puts up to 16 counters in one 128-byte line. A pad of 64 separates them on x86 but leaves pairs sharing a 128-byte Apple line. A pad of 128 separates them on both.
+- **Self-check.** Every counter must equal the total number of increments its thread made. For the shared atomic, the counter must equal that total times the number of threads.
+- **Counters.** Hardware counters cover the calling thread only, so they show what slot 0 experienced.
+
+## Results
+
+Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#03-false-sharing).
+
+## Explanation
+
+Filled in from the full run: `l1d_store_misses` per op on slot 0 should be near 0 with a pad of 128
+and near 1 when counters share a line.
+
+## Reproduce
+
+```sh
+sudo ./build/release-O3/experiments/cachelab_03_false_sharing --out results/03.jsonl
+```

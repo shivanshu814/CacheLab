@@ -17,6 +17,7 @@ add_executable(cachelab_tests
     test_memory.cpp
     test_random.cpp
     test_stats.cpp
+    test_thread_pool.cpp
     test_timer.cpp
 )
 target_link_libraries(cachelab_tests PRIVATE cachelab::cachelab cachelab_warnings GTest::gtest_main)
