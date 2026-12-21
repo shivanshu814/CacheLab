@@ -73,6 +73,10 @@ add_custom_target(cachelab_build_info
     COMMENT "Recording compiler, flags and git commit"
     VERBATIM)
 
+if(CACHELAB_BUILD_TESTS)
+    enable_testing()
+endif()
+
 add_subdirectory(src)
 
 if(CACHELAB_BUILD_EXPERIMENTS AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/experiments/CMakeLists.txt)
@@ -80,6 +84,5 @@ if(CACHELAB_BUILD_EXPERIMENTS AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/experiments
 endif()
 
 if(CACHELAB_BUILD_TESTS)
-    enable_testing()
     add_subdirectory(tests)
 endif()
