@@ -12,12 +12,14 @@ threads and could approach that of a truly shared atomic.
 
 | Case | One op | Sweep | Counters |
 |---|---|---|---|
-| `private/increment` | one plain increment (relaxed load and store) by every thread at once, each on its own counter | threads 1, 2, 4, 8, all; pad 8, 64, 128 bytes; background QoS 0/1 (macOS) | core, mem |
+| `private/increment` | one plain increment (relaxed load and store) by every thread at once, each on its own counter | threads 1, 2, 4, 8, all; pad 8, 64, 128 bytes | core, mem |
 | `private/atomic-add` | one relaxed `fetch_add` by every thread, each on its own counter | same as above | core, mem |
-| `shared/atomic-add` | one `fetch_add` by every thread on a single counter (true sharing) | threads; background QoS 0/1 (macOS) | core, mem |
+| `shared/atomic-add` | one `fetch_add` by every thread on a single counter (true sharing) | threads | core, mem |
 
 - **Threads.** They come from a persistent pool, and the calling thread does slot 0's work. Starting a sample costs a wake-up, not a thread creation.
-- **Placement.** Workers are pinned to CPU `i` on Linux. On macOS they run at interactive QoS (P-cores) or background QoS (E-cores).
+- **Placement.** Workers are pinned to CPU `i` on Linux. On macOS, where threads cannot be pinned, they run at interactive QoS. "all" threads on an M1 Pro includes its 2 E-cores.
+- **Minimum work.** Every run does a multiple of 2^18 increments per thread, so waking the pool is a negligible part of a sample. Without it, calibration could stop at a single op whose time was all wake-up latency.
+- **Not measured: E-cores alone.** Background QoS confines threads to the 2 E-cores, so any sweep past 2 threads would measure time-slicing rather than coherence traffic.
 - **Padding.** A pad of 8 puts up to 16 counters in one 128-byte line. A pad of 64 separates them on x86 but leaves pairs sharing a 128-byte Apple line. A pad of 128 separates them on both.
 - **Self-check.** Every counter must equal the total number of increments its thread made. For the shared atomic, the counter must equal that total times the number of threads.
 - **Counters.** Hardware counters cover the calling thread only, so they show what slot 0 experienced.
