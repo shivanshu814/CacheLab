@@ -38,4 +38,14 @@ std::string_view cli_usage() noexcept;
 // Runs every matching case and returns the process exit code.
 int run(const RunOptions& options);
 
+namespace detail {
+
+// The next n to try while calibrating, after n ops took elapsed_ns: grown towards min_time_ns by
+// a factor clamped to [2, 16], rounded up to a multiple of granularity, and capped at the largest
+// multiple of granularity not above max_ops (never below one granularity).
+std::uint64_t next_calibration_ops(std::uint64_t n, std::uint64_t elapsed_ns, std::uint64_t min_time_ns,
+                                   std::uint64_t granularity, std::uint64_t max_ops);
+
+}  // namespace detail
+
 }  // namespace cachelab
