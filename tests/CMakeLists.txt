@@ -10,6 +10,8 @@ set_target_properties(gtest gtest_main gmock gmock_main PROPERTIES COMPILE_WARNI
 include(GoogleTest)
 
 add_executable(cachelab_tests
+    test_bench.cpp
+    test_cli.cpp
     test_json.cpp
     test_memory.cpp
     test_random.cpp

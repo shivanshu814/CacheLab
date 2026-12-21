@@ -247,8 +247,10 @@ Rules the runner enforces:
 - **Calibration.** `n` doubles until one sample takes at least `min_time` (default 50 ms), so
   timer resolution and counter read cost are under 0.1 percent of the sample.
 - **Repetitions.** Default 15 samples. Report the median; keep min and MAD for spread.
-- **Noise gate.** If the coefficient of variation is above a threshold (default 3 percent), the
-  result is flagged `noisy: true` rather than silently reported.
+- **Noise gate.** If the robust coefficient of variation (1.4826 x MAD / median) is above a
+  threshold (default 3 percent), the result is flagged `noisy: true` rather than silently
+  reported. The classic CV is reported too, but it is not the gate: one OS interrupt in fifteen
+  samples can push it past 3 percent while the median and MAD do not move.
 - **Setup isolation.** Allocation, initialization and page faulting happen in `setup`, never in
   the timed region (unless the experiment is about allocation, as in 06).
 
@@ -347,7 +349,7 @@ One JSON object per line. First line is the environment, then one line per case 
  "counters":"kperf","timestamp":"2026-12-10T10:30:00Z"}
 {"type":"result","experiment":"01_cache_hierarchy","case":"cache/latency/random",
  "params":{"bytes":262144},"n":40000000,"reps":15,
- "ns_per_op":{"median":1.31,"min":1.29,"mad":0.01},"cv":0.008,"noisy":false,
+ "ns_per_op":{"median":1.31,"min":1.29,"max":1.40,"mad":0.01},"cv":0.02,"rcv":0.011,"noisy":false,
  "counters_per_op":{"cycles":4.1,"instructions":2.0,"l1d_miss_ld":0.99},
  "ipc":0.49}
 ```
