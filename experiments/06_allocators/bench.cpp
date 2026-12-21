@@ -249,15 +249,16 @@ struct List {
 
 }  // namespace
 
-// One op is one node visited; runs are whole traversals.
+// One op is one node visited; n is a multiple of the list length, so runs are whole traversals.
 CACHELAB_BENCH("traverse/list")
     .sweep("build", {0, 1, 2})
     .sweep("nodes", {4096, 131072, 2'097'152})
     .counters({CounterGroup::core, CounterGroup::l1d})
+    .ops_granularity([](const State& s) { return static_cast<std::uint64_t>(s.param("nodes")); })
     .setup([](State& s) { s.emplace_fixture<List>(s.size_param("nodes"), static_cast<int>(s.param("build"))); })
     .run([](State& s, std::uint64_t n) {
         auto& l = s.fixture<List>();
-        const std::uint64_t passes = (n + l.count - 1) / l.count;
+        const std::uint64_t passes = n / l.count;
         std::uint64_t sum = 0;
         for (std::uint64_t p = 0; p < passes; ++p) {
             sum = 0;
