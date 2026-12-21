@@ -1,0 +1,167 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CACHELAB_VARIANT": "${presetName}"
+            }
+        },
+        {
+            "name": "debug",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CACHELAB_SANITIZER": "address,undefined"
+            }
+        },
+        {
+            "name": "tsan",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CACHELAB_SANITIZER": "thread"
+            }
+        },
+        {
+            "name": "release-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG -g -fno-omit-frame-pointer"
+            }
+        },
+        {
+            "name": "release-O2",
+            "inherits": "release-base",
+            "cacheVariables": {
+                "CMAKE_CXX_FLAGS_RELEASE": "-O2 -DNDEBUG -g -fno-omit-frame-pointer"
+            }
+        },
+        {
+            "name": "release-O3",
+            "inherits": "release-base"
+        },
+        {
+            "name": "release-O3-native",
+            "inherits": "release-base",
+            "cacheVariables": {
+                "CACHELAB_NATIVE": "ON"
+            }
+        },
+        {
+            "name": "release-O3-novec",
+            "inherits": "release-base",
+            "cacheVariables": {
+                "CACHELAB_NO_VECTORIZE": "ON"
+            }
+        },
+        {
+            "name": "release-O3-fastmath",
+            "inherits": "release-base",
+            "cacheVariables": {
+                "CACHELAB_FAST_MATH": "ON"
+            }
+        },
+        {
+            "name": "release-O3-lto",
+            "inherits": "release-base",
+            "cacheVariables": {
+                "CACHELAB_LTO": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug",
+            "configurePreset": "debug"
+        },
+        {
+            "name": "tsan",
+            "configurePreset": "tsan"
+        },
+        {
+            "name": "release-O2",
+            "configurePreset": "release-O2"
+        },
+        {
+            "name": "release-O3",
+            "configurePreset": "release-O3"
+        },
+        {
+            "name": "release-O3-native",
+            "configurePreset": "release-O3-native"
+        },
+        {
+            "name": "release-O3-novec",
+            "configurePreset": "release-O3-novec"
+        },
+        {
+            "name": "release-O3-fastmath",
+            "configurePreset": "release-O3-fastmath"
+        },
+        {
+            "name": "release-O3-lto",
+            "configurePreset": "release-O3-lto"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "base-test",
+            "hidden": true,
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "debug",
+            "inherits": "base-test",
+            "configurePreset": "debug",
+            "environment": {
+                "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+        },
+        {
+            "name": "tsan",
+            "inherits": "base-test",
+            "configurePreset": "tsan",
+            "environment": {
+                "TSAN_OPTIONS": "halt_on_error=1"
+            }
+        },
+        {
+            "name": "release-O2",
+            "inherits": "base-test",
+            "configurePreset": "release-O2"
+        },
+        {
+            "name": "release-O3",
+            "inherits": "base-test",
+            "configurePreset": "release-O3"
+        },
+        {
+            "name": "release-O3-native",
+            "inherits": "base-test",
+            "configurePreset": "release-O3-native"
+        },
+        {
+            "name": "release-O3-novec",
+            "inherits": "base-test",
+            "configurePreset": "release-O3-novec"
+        },
+        {
+            "name": "release-O3-fastmath",
+            "inherits": "base-test",
+            "configurePreset": "release-O3-fastmath"
+        },
+        {
+            "name": "release-O3-lto",
+            "inherits": "base-test",
+            "configurePreset": "release-O3-lto"
+        }
+    ]
+}
