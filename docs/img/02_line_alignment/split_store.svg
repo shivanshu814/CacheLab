@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="72" y="22" font-size="15" font-weight="600" fill="#191919">02_line_alignment  split/store</text>
+<text x="72" y="38" fill="#666666">median of reps, apple-m1-pro-32g</text>
+<line x1="72" x2="570" y1="364.0" y2="364.0" stroke="#e6e6e6"/>
+<text x="64" y="368.0" text-anchor="end" fill="#666666">0</text>
+<line x1="72" x2="570" y1="300.8" y2="300.8" stroke="#e6e6e6"/>
+<text x="64" y="304.8" text-anchor="end" fill="#666666">0.2</text>
+<line x1="72" x2="570" y1="237.6" y2="237.6" stroke="#e6e6e6"/>
+<text x="64" y="241.6" text-anchor="end" fill="#666666">0.4</text>
+<line x1="72" x2="570" y1="174.4" y2="174.4" stroke="#e6e6e6"/>
+<text x="64" y="178.4" text-anchor="end" fill="#666666">0.6</text>
+<line x1="72" x2="570" y1="111.2" y2="111.2" stroke="#e6e6e6"/>
+<text x="64" y="115.2" text-anchor="end" fill="#666666">0.8</text>
+<line x1="72" x2="570" y1="48.0" y2="48.0" stroke="#e6e6e6"/>
+<text x="64" y="52.0" text-anchor="end" fill="#666666">1</text>
+<line x1="72.0" x2="72.0" y1="364" y2="368" stroke="#666666"/>
+<text x="72.0" y="382" text-anchor="middle" fill="#666666">0</text>
+<line x1="238.0" x2="238.0" y1="364" y2="368" stroke="#666666"/>
+<text x="238.0" y="382" text-anchor="middle" fill="#666666">100</text>
+<line x1="404.0" x2="404.0" y1="364" y2="368" stroke="#666666"/>
+<text x="404.0" y="382" text-anchor="middle" fill="#666666">200</text>
+<line x1="570.0" x2="570.0" y1="364" y2="368" stroke="#666666"/>
+<text x="570.0" y="382" text-anchor="middle" fill="#666666">300</text>
+<line x1="72" x2="570" y1="364" y2="364" stroke="#666666"/>
+<text x="321.0" y="406" text-anchor="middle" fill="#191919">offset</text>
+<text transform="translate(18 206.0) rotate(-90)" text-anchor="middle" fill="#191919">ns per op</text>
+<path d="M72.0,236.8 L78.6,236.8 L85.3,236.7 L91.9,214.9 L98.6,236.2 L105.2,236.2 L111.8,236.4 L118.5,215.4 L125.1,236.5 L131.8,236.5 L138.4,236.3 L145.0,215.4 L151.7,236.2 L158.3,236.2 L165.0,236.9 L171.6,215.4 L178.2,235.9 L184.9,236.6 L191.5,236.0 L198.2,214.3 L204.8,237.3 L211.4,236.4 L218.1,236.0 L224.7,215.4 L231.4,236.5 L238.0,236.6 L244.6,236.3 L251.3,215.4 L257.9,235.8 L264.6,236.3 L271.2,235.9 L277.8,215.3 L284.5,235.7 L291.1,236.5 L297.8,236.3 L304.4,214.9 L311.0,236.4 L317.7,235.6 L324.3,235.7 L331.0,215.0 L337.6,236.7 L344.2,236.6 L350.9,236.9 L357.5,215.5 L364.2,236.5 L370.8,237.0 L377.4,235.5 L384.1,215.7 L390.7,235.7 L397.4,236.9 L404.0,235.7 L410.6,215.5 L417.3,236.6 L423.9,236.5 L430.6,236.4 L437.2,215.7 L443.8,235.7 L450.5,236.4 L457.1,236.2 L463.8,215.7 L470.4,236.1 L477.0,236.8 L483.7,236.4 L490.3,70.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="72.0" cy="236.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=0: 0.4027 ns/op, rcv 1.3%</title></circle>
+<circle cx="78.6" cy="236.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=4: 0.4024 ns/op, rcv 0.4%</title></circle>
+<circle cx="85.3" cy="236.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=8: 0.403 ns/op, rcv 1.2%</title></circle>
+<circle cx="91.9" cy="214.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=12: 0.472 ns/op, rcv 0.4%</title></circle>
+<circle cx="98.6" cy="236.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=16: 0.4046 ns/op, rcv 0.7%</title></circle>
+<circle cx="105.2" cy="236.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=20: 0.4045 ns/op, rcv 0.7%</title></circle>
+<circle cx="111.8" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=24: 0.4038 ns/op, rcv 0.6%</title></circle>
+<circle cx="118.5" cy="215.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=28: 0.4702 ns/op, rcv 0.3%</title></circle>
+<circle cx="125.1" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=32: 0.4036 ns/op, rcv 0.8%</title></circle>
+<circle cx="131.8" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=36: 0.4035 ns/op, rcv 0.8%</title></circle>
+<circle cx="138.4" cy="236.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=40: 0.4041 ns/op, rcv 0.7%</title></circle>
+<circle cx="145.0" cy="215.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=44: 0.4704 ns/op, rcv 0.1%</title></circle>
+<circle cx="151.7" cy="236.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=48: 0.4045 ns/op, rcv 0.7%</title></circle>
+<circle cx="158.3" cy="236.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=52: 0.4044 ns/op, rcv 0.7%</title></circle>
+<circle cx="165.0" cy="236.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=56: 0.4023 ns/op, rcv 0.5%</title></circle>
+<circle cx="171.6" cy="215.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=60: 0.4704 ns/op, rcv 0.2%</title></circle>
+<circle cx="178.2" cy="235.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=64: 0.4055 ns/op, rcv 0.6%</title></circle>
+<circle cx="184.9" cy="236.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=68: 0.4031 ns/op, rcv 0.9%</title></circle>
+<circle cx="191.5" cy="236.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=72: 0.4052 ns/op, rcv 1.4%</title></circle>
+<circle cx="198.2" cy="214.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=76: 0.4736 ns/op, rcv 0.3%</title></circle>
+<circle cx="204.8" cy="237.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=80: 0.4008 ns/op, rcv 0.5%</title></circle>
+<circle cx="211.4" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=84: 0.4038 ns/op, rcv 0.9%</title></circle>
+<circle cx="218.1" cy="236.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=88: 0.4051 ns/op, rcv 0.7%</title></circle>
+<circle cx="224.7" cy="215.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=92: 0.4703 ns/op, rcv 0.3%</title></circle>
+<circle cx="231.4" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=96: 0.4034 ns/op, rcv 0.5%</title></circle>
+<circle cx="238.0" cy="236.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=100: 0.4032 ns/op, rcv 0.7%</title></circle>
+<circle cx="244.6" cy="236.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=104: 0.4042 ns/op, rcv 0.4%</title></circle>
+<circle cx="251.3" cy="215.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=108: 0.4704 ns/op, rcv 0.3%</title></circle>
+<circle cx="257.9" cy="235.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=112: 0.4058 ns/op, rcv 0.5%</title></circle>
+<circle cx="264.6" cy="236.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=116: 0.404 ns/op, rcv 0.4%</title></circle>
+<circle cx="271.2" cy="235.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=120: 0.4055 ns/op, rcv 0.4%</title></circle>
+<circle cx="277.8" cy="215.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=124: 0.4706 ns/op, rcv 0.3%</title></circle>
+<circle cx="284.5" cy="235.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=128: 0.406 ns/op, rcv 0.5%</title></circle>
+<circle cx="291.1" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=132: 0.4036 ns/op, rcv 1.2%</title></circle>
+<circle cx="297.8" cy="236.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=136: 0.404 ns/op, rcv 0.6%</title></circle>
+<circle cx="304.4" cy="214.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=140: 0.4718 ns/op, rcv 0.3%</title></circle>
+<circle cx="311.0" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=144: 0.4037 ns/op, rcv 0.8%</title></circle>
+<circle cx="317.7" cy="235.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=148: 0.4064 ns/op, rcv 1.2%</title></circle>
+<circle cx="324.3" cy="235.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=152: 0.4061 ns/op, rcv 1.4%</title></circle>
+<circle cx="331.0" cy="215.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=156: 0.4714 ns/op, rcv 0.2%</title></circle>
+<circle cx="337.6" cy="236.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=160: 0.403 ns/op, rcv 0.8%</title></circle>
+<circle cx="344.2" cy="236.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=164: 0.4032 ns/op, rcv 1.0%</title></circle>
+<circle cx="350.9" cy="236.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=168: 0.4022 ns/op, rcv 1.2%</title></circle>
+<circle cx="357.5" cy="215.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=172: 0.47 ns/op, rcv 0.2%</title></circle>
+<circle cx="364.2" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=176: 0.4034 ns/op, rcv 1.2%</title></circle>
+<circle cx="370.8" cy="237.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=180: 0.4019 ns/op, rcv 1.4%</title></circle>
+<circle cx="377.4" cy="235.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=184: 0.4066 ns/op, rcv 1.7%</title></circle>
+<circle cx="384.1" cy="215.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=188: 0.4692 ns/op, rcv 0.2%</title></circle>
+<circle cx="390.7" cy="235.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=192: 0.4059 ns/op, rcv 0.8%</title></circle>
+<circle cx="397.4" cy="236.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=196: 0.4022 ns/op, rcv 0.9%</title></circle>
+<circle cx="404.0" cy="235.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=200: 0.406 ns/op, rcv 1.2%</title></circle>
+<circle cx="410.6" cy="215.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=204: 0.4699 ns/op, rcv 0.3%</title></circle>
+<circle cx="417.3" cy="236.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=208: 0.403 ns/op, rcv 1.1%</title></circle>
+<circle cx="423.9" cy="236.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=212: 0.4034 ns/op, rcv 1.2%</title></circle>
+<circle cx="430.6" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=216: 0.4038 ns/op, rcv 0.9%</title></circle>
+<circle cx="437.2" cy="215.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=220: 0.4693 ns/op, rcv 0.1%</title></circle>
+<circle cx="443.8" cy="235.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=224: 0.4061 ns/op, rcv 1.0%</title></circle>
+<circle cx="450.5" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=228: 0.4037 ns/op, rcv 1.0%</title></circle>
+<circle cx="457.1" cy="236.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=232: 0.4044 ns/op, rcv 1.4%</title></circle>
+<circle cx="463.8" cy="215.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=236: 0.4693 ns/op, rcv 0.4%</title></circle>
+<circle cx="470.4" cy="236.1" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=240: 0.4047 ns/op, rcv 1.2%</title></circle>
+<circle cx="477.0" cy="236.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=244: 0.4026 ns/op, rcv 0.9%</title></circle>
+<circle cx="483.7" cy="236.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=248: 0.4037 ns/op, rcv 0.8%</title></circle>
+<circle cx="490.3" cy="70.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>split/store  offset=252: 0.9287 ns/op, rcv 0.2%</title></circle>
+<text x="752" y="416" text-anchor="end" font-size="10" fill="#666666">hollow point: noisy or invalid sample</text>
+</svg>

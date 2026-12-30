@@ -26,12 +26,24 @@ threads and could approach that of a truly shared atomic.
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#03-false-sharing).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode. Relaxed `fetch_add`, ns per increment:
+
+| Threads | pad 8 B | pad 64 B | pad 128 B | one shared counter |
+|---|---|---|---|---|
+| 1 | 2.49 | 2.48 | 2.48 | 2.50 |
+| 2 | 12.3 | 3.11 | 2.48 | 14.2 |
+| 4 | 73.0 | 4.73 | 2.52 | 65.7 |
+| 8 | 205 | 7.23 | 2.76 | 218 |
+
+Full tables and charts: [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#03-false-sharing).
 
 ## Explanation
 
-Filled in from the full run: `l1d_store_misses` per op on slot 0 should be near 0 with a pad of 128
-and near 1 when counters share a line.
+Packed private counters cost as much as a truly shared one (205 against 218 ns at 8 threads),
+74 times a counter on its own line. A pad of 64 bytes is still 2.6 times slower than 128,
+because the line is 128 bytes. A plain increment is much less sensitive (1.4x at 8 threads),
+which the hypothesis did not expect; `l1d_store_misses` would confirm why and was not
+available in this run.
 
 ## Reproduce
 

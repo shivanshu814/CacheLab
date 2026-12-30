@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="72" y="22" font-size="15" font-weight="600" fill="#191919">04_branch_prediction  threshold/branchless</text>
+<text x="72" y="38" fill="#666666">median of reps, apple-m1-pro-32g</text>
+<line x1="72" x2="570" y1="364.0" y2="364.0" stroke="#e6e6e6"/>
+<text x="64" y="368.0" text-anchor="end" fill="#666666">0</text>
+<line x1="72" x2="570" y1="300.8" y2="300.8" stroke="#e6e6e6"/>
+<text x="64" y="304.8" text-anchor="end" fill="#666666">0.1</text>
+<line x1="72" x2="570" y1="237.6" y2="237.6" stroke="#e6e6e6"/>
+<text x="64" y="241.6" text-anchor="end" fill="#666666">0.2</text>
+<line x1="72" x2="570" y1="174.4" y2="174.4" stroke="#e6e6e6"/>
+<text x="64" y="178.4" text-anchor="end" fill="#666666">0.3</text>
+<line x1="72" x2="570" y1="111.2" y2="111.2" stroke="#e6e6e6"/>
+<text x="64" y="115.2" text-anchor="end" fill="#666666">0.4</text>
+<line x1="72" x2="570" y1="48.0" y2="48.0" stroke="#e6e6e6"/>
+<text x="64" y="52.0" text-anchor="end" fill="#666666">0.5</text>
+<line x1="72.0" x2="72.0" y1="364" y2="368" stroke="#666666"/>
+<text x="72.0" y="382" text-anchor="middle" fill="#666666">0</text>
+<line x1="171.6" x2="171.6" y1="364" y2="368" stroke="#666666"/>
+<text x="171.6" y="382" text-anchor="middle" fill="#666666">20</text>
+<line x1="271.2" x2="271.2" y1="364" y2="368" stroke="#666666"/>
+<text x="271.2" y="382" text-anchor="middle" fill="#666666">40</text>
+<line x1="370.8" x2="370.8" y1="364" y2="368" stroke="#666666"/>
+<text x="370.8" y="382" text-anchor="middle" fill="#666666">60</text>
+<line x1="470.4" x2="470.4" y1="364" y2="368" stroke="#666666"/>
+<text x="470.4" y="382" text-anchor="middle" fill="#666666">80</text>
+<line x1="570.0" x2="570.0" y1="364" y2="368" stroke="#666666"/>
+<text x="570.0" y="382" text-anchor="middle" fill="#666666">100</text>
+<line x1="72" x2="570" y1="364" y2="364" stroke="#666666"/>
+<text x="321.0" y="406" text-anchor="middle" fill="#191919">taken_pct</text>
+<text transform="translate(18 206.0) rotate(-90)" text-anchor="middle" fill="#191919">ns per op</text>
+<path d="M72.0,98.5 L121.8,97.8 L171.6,97.4 L221.4,98.5 L271.2,98.5 L321.0,99.0 L370.8,98.8 L420.6,97.5 L470.4,97.7 L520.2,98.0 L570.0,98.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="72.0" cy="98.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=0: 0.4202 ns/op, rcv 0.3%</title></circle>
+<circle cx="121.8" cy="97.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=10: 0.4212 ns/op, rcv 0.2%</title></circle>
+<circle cx="171.6" cy="97.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=20: 0.4219 ns/op, rcv 0.3%</title></circle>
+<circle cx="221.4" cy="98.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=30: 0.4201 ns/op, rcv 0.2%</title></circle>
+<circle cx="271.2" cy="98.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=40: 0.42 ns/op, rcv 0.3%</title></circle>
+<circle cx="321.0" cy="99.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=50: 0.4193 ns/op, rcv 0.1%</title></circle>
+<circle cx="370.8" cy="98.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=60: 0.4197 ns/op, rcv 0.2%</title></circle>
+<circle cx="420.6" cy="97.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=70: 0.4217 ns/op, rcv 0.2%</title></circle>
+<circle cx="470.4" cy="97.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=80: 0.4213 ns/op, rcv 0.1%</title></circle>
+<circle cx="520.2" cy="98.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=90: 0.4208 ns/op, rcv 0.4%</title></circle>
+<circle cx="570.0" cy="98.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>sorted=0  taken_pct=100: 0.4209 ns/op, rcv 0.5%</title></circle>
+<path d="M72.0,97.7 L121.8,94.0 L171.6,95.1 L221.4,97.7 L271.2,97.4 L321.0,96.2 L370.8,91.4 L420.6,96.3 L470.4,97.7 L520.2,97.9 L570.0,98.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="72.0" cy="97.7" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=0: 0.4213 ns/op, rcv 0.4%</title></circle>
+<circle cx="121.8" cy="94.0" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=10: 0.4272 ns/op, rcv 1.4%</title></circle>
+<circle cx="171.6" cy="95.1" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=20: 0.4254 ns/op, rcv 1.7%</title></circle>
+<circle cx="221.4" cy="97.7" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=30: 0.4214 ns/op, rcv 0.4%</title></circle>
+<circle cx="271.2" cy="97.4" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=40: 0.4219 ns/op, rcv 0.4%</title></circle>
+<circle cx="321.0" cy="96.2" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=50: 0.4237 ns/op, rcv 1.1%</title></circle>
+<circle cx="370.8" cy="91.4" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=60: 0.4314 ns/op, rcv 2.3%</title></circle>
+<circle cx="420.6" cy="96.3" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=70: 0.4235 ns/op, rcv 0.4%</title></circle>
+<circle cx="470.4" cy="97.7" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=80: 0.4214 ns/op, rcv 0.2%</title></circle>
+<circle cx="520.2" cy="97.9" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=90: 0.421 ns/op, rcv 0.4%</title></circle>
+<circle cx="570.0" cy="98.0" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>sorted=1  taken_pct=100: 0.4209 ns/op, rcv 0.2%</title></circle>
+<text x="586" y="52" fill="#666666">series</text>
+<line x1="586" x2="604" y1="66" y2="66" stroke="#257de0" stroke-width="2"/>
+<text x="610" y="70" fill="#191919">sorted=0</text>
+<line x1="586" x2="604" y1="86" y2="86" stroke="#f47230" stroke-width="2"/>
+<text x="610" y="90" fill="#191919">sorted=1</text>
+<text x="752" y="416" text-anchor="end" font-size="10" fill="#666666">hollow point: noisy or invalid sample</text>
+</svg>

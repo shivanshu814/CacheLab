@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="72" y="22" font-size="15" font-weight="600" fill="#191919">03_false_sharing  private/increment</text>
+<text x="72" y="38" fill="#666666">median of reps, apple-m1-pro-32g</text>
+<line x1="72" x2="570" y1="364.0" y2="364.0" stroke="#e6e6e6"/>
+<text x="64" y="368.0" text-anchor="end" fill="#666666">0</text>
+<line x1="72" x2="570" y1="300.8" y2="300.8" stroke="#e6e6e6"/>
+<text x="64" y="304.8" text-anchor="end" fill="#666666">1</text>
+<line x1="72" x2="570" y1="237.6" y2="237.6" stroke="#e6e6e6"/>
+<text x="64" y="241.6" text-anchor="end" fill="#666666">2</text>
+<line x1="72" x2="570" y1="174.4" y2="174.4" stroke="#e6e6e6"/>
+<text x="64" y="178.4" text-anchor="end" fill="#666666">3</text>
+<line x1="72" x2="570" y1="111.2" y2="111.2" stroke="#e6e6e6"/>
+<text x="64" y="115.2" text-anchor="end" fill="#666666">4</text>
+<line x1="72" x2="570" y1="48.0" y2="48.0" stroke="#e6e6e6"/>
+<text x="64" y="52.0" text-anchor="end" fill="#666666">5</text>
+<line x1="72.0" x2="72.0" y1="364" y2="368" stroke="#666666"/>
+<text x="72.0" y="382" text-anchor="middle" fill="#666666">0</text>
+<line x1="171.6" x2="171.6" y1="364" y2="368" stroke="#666666"/>
+<text x="171.6" y="382" text-anchor="middle" fill="#666666">2</text>
+<line x1="271.2" x2="271.2" y1="364" y2="368" stroke="#666666"/>
+<text x="271.2" y="382" text-anchor="middle" fill="#666666">4</text>
+<line x1="370.8" x2="370.8" y1="364" y2="368" stroke="#666666"/>
+<text x="370.8" y="382" text-anchor="middle" fill="#666666">6</text>
+<line x1="470.4" x2="470.4" y1="364" y2="368" stroke="#666666"/>
+<text x="470.4" y="382" text-anchor="middle" fill="#666666">8</text>
+<line x1="570.0" x2="570.0" y1="364" y2="368" stroke="#666666"/>
+<text x="570.0" y="382" text-anchor="middle" fill="#666666">10</text>
+<line x1="72" x2="570" y1="364" y2="364" stroke="#666666"/>
+<text x="321.0" y="406" text-anchor="middle" fill="#191919">threads</text>
+<text transform="translate(18 206.0) rotate(-90)" text-anchor="middle" fill="#191919">ns per op</text>
+<path d="M121.8,208.7 L171.6,201.4 L271.2,196.5 L470.4,138.1 L570.0,83.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.8" cy="208.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pad=8  threads=1: 2.457 ns/op, rcv 0.2%</title></circle>
+<circle cx="171.6" cy="201.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pad=8  threads=2: 2.573 ns/op, rcv 0.4%</title></circle>
+<circle cx="271.2" cy="196.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pad=8  threads=4: 2.65 ns/op, rcv 0.8%</title></circle>
+<circle cx="470.4" cy="138.1" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>pad=8  threads=8: 3.574 ns/op, rcv 5.4% noisy</title></circle>
+<circle cx="570.0" cy="83.7" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>pad=8  threads=10: 4.436 ns/op, rcv 5.2% noisy</title></circle>
+<path d="M121.8,208.7 L171.6,206.6 L271.2,204.5 L470.4,194.3 L570.0,131.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.8" cy="208.7" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>pad=64  threads=1: 2.457 ns/op, rcv 0.2%</title></circle>
+<circle cx="171.6" cy="206.6" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>pad=64  threads=2: 2.49 ns/op, rcv 0.4%</title></circle>
+<circle cx="271.2" cy="204.5" r="4" fill="#f47230" stroke="#f47230" stroke-width="2"><title>pad=64  threads=4: 2.524 ns/op, rcv 0.4%</title></circle>
+<circle cx="470.4" cy="194.3" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>pad=64  threads=8: 2.685 ns/op, rcv 3.4% noisy</title></circle>
+<circle cx="570.0" cy="131.3" r="4" fill="#ffffff" stroke="#f47230" stroke-width="2"><title>pad=64  threads=10: 3.682 ns/op, rcv 8.2% noisy</title></circle>
+<path d="M121.8,208.6 L171.6,208.4 L271.2,208.4 L470.4,196.8 L570.0,169.8" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.8" cy="208.6" r="4" fill="#00b894" stroke="#00b894" stroke-width="2"><title>pad=128  threads=1: 2.459 ns/op, rcv 0.2%</title></circle>
+<circle cx="171.6" cy="208.4" r="4" fill="#00b894" stroke="#00b894" stroke-width="2"><title>pad=128  threads=2: 2.462 ns/op, rcv 0.2%</title></circle>
+<circle cx="271.2" cy="208.4" r="4" fill="#00b894" stroke="#00b894" stroke-width="2"><title>pad=128  threads=4: 2.462 ns/op, rcv 0.4%</title></circle>
+<circle cx="470.4" cy="196.8" r="4" fill="#ffffff" stroke="#00b894" stroke-width="2"><title>pad=128  threads=8: 2.645 ns/op, rcv 5.8% noisy</title></circle>
+<circle cx="570.0" cy="169.8" r="4" fill="#ffffff" stroke="#00b894" stroke-width="2"><title>pad=128  threads=10: 3.073 ns/op, rcv 12.8% noisy</title></circle>
+<text x="586" y="52" fill="#666666">series</text>
+<line x1="586" x2="604" y1="66" y2="66" stroke="#257de0" stroke-width="2"/>
+<text x="610" y="70" fill="#191919">pad=8</text>
+<line x1="586" x2="604" y1="86" y2="86" stroke="#f47230" stroke-width="2"/>
+<text x="610" y="90" fill="#191919">pad=64</text>
+<line x1="586" x2="604" y1="106" y2="106" stroke="#00b894" stroke-width="2"/>
+<text x="610" y="110" fill="#191919">pad=128</text>
+<text x="752" y="416" text-anchor="end" font-size="10" fill="#666666">hollow point: noisy or invalid sample</text>
+</svg>

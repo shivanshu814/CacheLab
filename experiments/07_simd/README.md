@@ -36,13 +36,26 @@ Each kernel has three implementations, plus a non-temporal variant of `add`:
 
 ## Results
 
-Measured in the full run, across the `release-O3`, `release-O3-novec`, `release-O3-native` and
-`release-O3-fastmath` variants. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#07-simd).
+Apple M1 Pro, on battery in Low Power Mode, ns per element at 2 Ki floats (L1):
+
+| Kernel | scalar | auto, `-O3` | auto, `-ffast-math` | NEON |
+|---|---|---|---|---|
+| sum | 1.087 | 1.053 | 0.056 | 0.056 |
+| dot | 1.447 | 1.055 | 0.078 | 0.079 |
+| saxpy | 0.293 | 0.074 | 0.075 | 0.119 |
+| add | 0.293 | 0.075 | 0.075 | 0.119 |
+| find | 0.385 | 0.384 | 0.387 | 0.059 |
+
+Full tables for all four variants and for DRAM: [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#07-simd).
 
 ## Explanation
 
-Filled in from the full run, with the generated assembly from `scripts/dump_asm.sh` to show what
-the auto-vectorizer produced in each variant.
+A scalar float sum is bound by the three-cycle add latency, so NEON with four accumulators is
+19.3 times faster, more than the vector width. The auto-vectorizer leaves reductions scalar at
+`-O3` and matches the intrinsics under `-ffast-math`. It matches or beats the intrinsics on the
+maps, and does not vectorize `find` in any variant. Versions do not all converge in DRAM: the
+scalar sum never reaches the memory limit. Non-temporal stores gain 4% in DRAM. The generated
+assembly (`scripts/dump_asm.sh`) has not been added to this write-up yet.
 
 ## Reproduce
 
