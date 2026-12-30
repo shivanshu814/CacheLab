@@ -26,14 +26,25 @@ done. The system allocator should also slow down as threads contend.
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#06-allocators).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode, ns per 64-byte allocation:
+
+| Allocator | ns |
+|---|---|
+| `malloc` + `free` | 21.9 |
+| `malloc` + `free`, all 10 threads | 94.9 |
+| pmr pool | 368 |
+| pmr monotonic | 2.99 |
+| bump arena | 1.02 |
+
+List traversal costs about 1.3 ns per node for all three builds. Full tables:
+[docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#06-allocators).
 
 ## Explanation
 
-Filled in from the full run. An early run on the M1 Pro (on battery with Low Power Mode, libc++)
-already shows that `std::pmr::unsynchronized_pool_resource` is far slower than `malloc` with
-shuffled frees: 366 ns against 22 ns for 64 bytes. That looks like a property of libc++'s
-implementation, not of pool allocators in general. The Linux run, on libstdc++, separates the two.
+The arena is 20 times cheaper than `malloc`, and `malloc` slows 4.4 times under 10 threads, both
+as expected. Two things were not: the pmr pool resource is far slower than `malloc` in this
+shuffled-free pattern (not investigated), and a list built after heap churn traverses as fast as
+one built in an arena, so the layout hypothesis failed for these same-size nodes.
 
 ## Reproduce
 

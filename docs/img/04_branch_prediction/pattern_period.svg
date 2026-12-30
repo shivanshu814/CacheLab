@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="72" y="22" font-size="15" font-weight="600" fill="#191919">04_branch_prediction  pattern/period</text>
+<text x="72" y="38" fill="#666666">median of reps, apple-m1-pro-32g</text>
+<line x1="72" x2="570" y1="364.0" y2="364.0" stroke="#e6e6e6"/>
+<text x="64" y="368.0" text-anchor="end" fill="#666666">0</text>
+<line x1="72" x2="570" y1="285.0" y2="285.0" stroke="#e6e6e6"/>
+<text x="64" y="289.0" text-anchor="end" fill="#666666">1</text>
+<line x1="72" x2="570" y1="206.0" y2="206.0" stroke="#e6e6e6"/>
+<text x="64" y="210.0" text-anchor="end" fill="#666666">2</text>
+<line x1="72" x2="570" y1="127.0" y2="127.0" stroke="#e6e6e6"/>
+<text x="64" y="131.0" text-anchor="end" fill="#666666">3</text>
+<line x1="72" x2="570" y1="48.0" y2="48.0" stroke="#e6e6e6"/>
+<text x="64" y="52.0" text-anchor="end" fill="#666666">4</text>
+<line x1="72.0" x2="72.0" y1="364" y2="368" stroke="#666666"/>
+<text x="72.0" y="382" text-anchor="middle" fill="#666666">2</text>
+<line x1="143.1" x2="143.1" y1="364" y2="368" stroke="#666666"/>
+<text x="143.1" y="382" text-anchor="middle" fill="#666666">8</text>
+<line x1="214.3" x2="214.3" y1="364" y2="368" stroke="#666666"/>
+<text x="214.3" y="382" text-anchor="middle" fill="#666666">32</text>
+<line x1="285.4" x2="285.4" y1="364" y2="368" stroke="#666666"/>
+<text x="285.4" y="382" text-anchor="middle" fill="#666666">128</text>
+<line x1="356.6" x2="356.6" y1="364" y2="368" stroke="#666666"/>
+<text x="356.6" y="382" text-anchor="middle" fill="#666666">512</text>
+<line x1="427.7" x2="427.7" y1="364" y2="368" stroke="#666666"/>
+<text x="427.7" y="382" text-anchor="middle" fill="#666666">2K</text>
+<line x1="498.9" x2="498.9" y1="364" y2="368" stroke="#666666"/>
+<text x="498.9" y="382" text-anchor="middle" fill="#666666">8K</text>
+<line x1="570.0" x2="570.0" y1="364" y2="368" stroke="#666666"/>
+<text x="570.0" y="382" text-anchor="middle" fill="#666666">32K</text>
+<line x1="72" x2="570" y1="364" y2="364" stroke="#666666"/>
+<text x="321.0" y="406" text-anchor="middle" fill="#191919">period (log)</text>
+<text transform="translate(18 206.0) rotate(-90)" text-anchor="middle" fill="#191919">ns per op</text>
+<path d="M72.0,334.2 L107.6,334.1 L143.1,319.1 L178.7,315.3 L214.3,306.2 L249.9,307.1 L285.4,305.8 L321.0,306.3 L356.6,306.2 L392.1,306.0 L427.7,304.5 L463.3,301.3 L498.9,212.3 L534.4,125.8 L570.0,79.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="72.0" cy="334.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=2: 0.3777 ns/op, rcv 0.4%</title></circle>
+<circle cx="107.6" cy="334.1" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=4: 0.3785 ns/op, rcv 0.4%</title></circle>
+<circle cx="143.1" cy="319.1" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=8: 0.5682 ns/op, rcv 0.3%</title></circle>
+<circle cx="178.7" cy="315.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=16: 0.616 ns/op, rcv 0.5%</title></circle>
+<circle cx="214.3" cy="306.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=32: 0.7315 ns/op, rcv 0.3%</title></circle>
+<circle cx="249.9" cy="307.1" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=64: 0.72 ns/op, rcv 0.3%</title></circle>
+<circle cx="285.4" cy="305.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=128: 0.7373 ns/op, rcv 0.5%</title></circle>
+<circle cx="321.0" cy="306.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=256: 0.7299 ns/op, rcv 0.3%</title></circle>
+<circle cx="356.6" cy="306.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=512: 0.7313 ns/op, rcv 0.2%</title></circle>
+<circle cx="392.1" cy="306.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=1K: 0.7345 ns/op, rcv 0.4%</title></circle>
+<circle cx="427.7" cy="304.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=2K: 0.7528 ns/op, rcv 0.6%</title></circle>
+<circle cx="463.3" cy="301.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=4K: 0.7931 ns/op, rcv 2.7%</title></circle>
+<circle cx="498.9" cy="212.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>pattern/period  period=8K: 1.92 ns/op, rcv 9.6% noisy</title></circle>
+<circle cx="534.4" cy="125.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=16K: 3.015 ns/op, rcv 2.0%</title></circle>
+<circle cx="570.0" cy="79.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>pattern/period  period=32K: 3.596 ns/op, rcv 0.4%</title></circle>
+<text x="752" y="416" text-anchor="end" font-size="10" fill="#666666">hollow point: noisy or invalid sample</text>
+</svg>

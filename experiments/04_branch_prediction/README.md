@@ -27,12 +27,22 @@ is, not on how often it is taken:
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#04-branch-prediction).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode, ns per element:
+
+| Taken | branchy, random | branchy, sorted | branchless |
+|---|---|---|---|
+| 0% | 0.38 | 0.38 | 0.42 |
+| 50% | 3.87 | 0.38 | 0.42 |
+| 100% | 0.38 | 0.38 | 0.42 |
+
+A repeating pattern is predicted perfectly up to period 4, costs about 0.73 ns up to period
+4,096 and is lost by 16,384 (3.01 ns). Full tables: [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#04-branch-prediction).
 
 ## Explanation
 
-Filled in from the full run. `branch_misses` per op should track min(p, 1 - p) on random data and stay near
-0 on sorted data. The cost of one mispredict is the slope of ns/op against misses/op.
+Every part of the hypothesis held. One misprediction costs about 7.0 ns, 18 to 19 cycles at
+this clock. The four build variants agree within 1% at the 50% point, as they should: the
+barrier keeps the branch real in all of them.
 
 ## Reproduce
 

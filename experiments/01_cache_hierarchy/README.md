@@ -27,12 +27,25 @@ sequential access.
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#01-cache-hierarchy).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode (one cycle is 0.377 ns):
+
+| Working set | ns per dependent load | Cycles |
+|---|---|---|
+| up to 128 KiB (L1) | 1.13 | 3 |
+| 192 KiB to 2 MiB (L2) | 6.2 to 6.8 | 16 to 18 |
+| 8 MiB | 22.4 | 60 |
+| 32 MiB to 1 GiB (DRAM) | 127 to 136 | about 350 |
+
+Sequential read bandwidth stays near 44 GiB/s from 4 KiB to 1 GiB. Full tables and charts:
+[docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#01-cache-hierarchy).
 
 ## Explanation
 
-Filled in from the counters of the full run: `l1d_load_misses` per op should go from 0 to 1 at
-the L1 boundary, and `dtlb_misses` should rise once the working set passes the TLB reach.
+The L1 step sits exactly at the reported 128 KiB. The L2 step does not: latency starts rising
+at 3 MiB, well before the reported 12 MiB, and there is no separate step for a system level
+cache. Bandwidth did not fall at the cache boundaries as the hypothesis expected, because the
+four-accumulator scalar loop, not memory, limits it. This run had no hardware counters, so the
+`l1d_load_misses` and `dtlb_misses` checks are still open.
 
 ## Reproduce
 

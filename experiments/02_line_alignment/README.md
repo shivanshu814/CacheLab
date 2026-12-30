@@ -23,17 +23,26 @@ the packed fields are misaligned.
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#02-line-alignment).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode:
+
+| Access | ns |
+|---|---|
+| 8-byte load, any offset, including across the 128-byte line | 0.38 |
+| 8-byte store inside a 16-byte block | 0.40 |
+| 8-byte store across a 16-byte boundary | 0.47 |
+| 8-byte load across a page boundary | 27.6 |
+| scan, natural 16-byte records, per record | 0.24 to 0.29 |
+| scan, packed 9-byte records, per record | 0.14 to 0.19 |
+
+Full tables: [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#02-line-alignment).
 
 ## Explanation
 
-Filled in from the full run. An early run on the M1 Pro, on battery with Low Power Mode (2.65 GHz), already shows the shape:
-
-| Access | Cost per load |
-|---|---|
-| Within a line, at any offset | 0.38 ns |
-| Splitting a 128-byte line | 0.38 ns: no throughput penalty |
-| Splitting a 16 KiB page | 28 ns: about 75 times slower |
+A load that spans two lines cost nothing extra, against the hypothesis. Stores pay 17% for
+crossing a 16-byte boundary and no more for crossing the line. A page split costs about 32 times
+a normal load. Packed records scan faster at every size because misaligned loads are free here.
+The store at offset 252, which runs into the next block, costs 0.93 ns for a reason not yet
+established.
 
 ## Reproduce
 

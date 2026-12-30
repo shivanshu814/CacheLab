@@ -24,12 +24,22 @@ block) should keep SoA's SIMD-friendly lanes while touching fewer distinct strea
 
 ## Results
 
-Measured in the full run. See [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#05-aos-vs-soa).
+Apple M1 Pro, `release-O3`, on battery in Low Power Mode, ns per particle with one field touched:
+
+| Particles | AoS | SoA | AoSoA-8 | AoS / SoA |
+|---|---|---|---|---|
+| 2 Ki (L1) | 0.330 | 0.061 | 0.102 | 5.4x |
+| 32 Ki (L2) | 0.954 | 0.062 | 0.199 | 15.5x |
+| 2 Mi (DRAM) | 1.318 | 0.108 | 0.782 | 12.2x |
+
+Full tables for 1 to 16 fields and all variants: [docs/BENCHMARKS.md](../../docs/BENCHMARKS.md#05-aos-vs-soa).
 
 ## Explanation
 
-Filled in from the full run: `l1d_load_misses` per op should be about 64 / line bytes per particle for
-AoS whatever the field count, and proportional to the fields touched for SoA.
+SoA wins by up to 15.5x, close to the 16x ceiling. The gap shrinks as fields are added but does
+not vanish: it is still 2.0x to 2.4x at 16 fields. With vectorization off (`release-O3-novec`)
+AoS and SoA cost the same in L1, so the in-cache win is SIMD; in DRAM SoA is still 2.7x faster,
+which is the layout. AoSoA-8 is best only at 16 fields in L1.
 
 ## Reproduce
 

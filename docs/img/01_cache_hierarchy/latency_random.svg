@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="72" y="22" font-size="15" font-weight="600" fill="#191919">01_cache_hierarchy  latency/random</text>
+<text x="72" y="38" fill="#666666">median of reps, apple-m1-pro-32g</text>
+<line x1="72" x2="570" y1="364.0" y2="364.0" stroke="#e6e6e6"/>
+<text x="64" y="368.0" text-anchor="end" fill="#666666">1</text>
+<line x1="72" x2="570" y1="258.7" y2="258.7" stroke="#e6e6e6"/>
+<text x="64" y="262.7" text-anchor="end" fill="#666666">10</text>
+<line x1="72" x2="570" y1="153.3" y2="153.3" stroke="#e6e6e6"/>
+<text x="64" y="157.3" text-anchor="end" fill="#666666">100</text>
+<line x1="72" x2="570" y1="48.0" y2="48.0" stroke="#e6e6e6"/>
+<text x="64" y="52.0" text-anchor="end" fill="#666666">1,000</text>
+<line x1="72.0" x2="72.0" y1="364" y2="368" stroke="#666666"/>
+<text x="72.0" y="382" text-anchor="middle" fill="#666666">4K</text>
+<line x1="155.0" x2="155.0" y1="364" y2="368" stroke="#666666"/>
+<text x="155.0" y="382" text-anchor="middle" fill="#666666">32K</text>
+<line x1="238.0" x2="238.0" y1="364" y2="368" stroke="#666666"/>
+<text x="238.0" y="382" text-anchor="middle" fill="#666666">256K</text>
+<line x1="321.0" x2="321.0" y1="364" y2="368" stroke="#666666"/>
+<text x="321.0" y="382" text-anchor="middle" fill="#666666">2M</text>
+<line x1="404.0" x2="404.0" y1="364" y2="368" stroke="#666666"/>
+<text x="404.0" y="382" text-anchor="middle" fill="#666666">16M</text>
+<line x1="487.0" x2="487.0" y1="364" y2="368" stroke="#666666"/>
+<text x="487.0" y="382" text-anchor="middle" fill="#666666">128M</text>
+<line x1="570.0" x2="570.0" y1="364" y2="368" stroke="#666666"/>
+<text x="570.0" y="382" text-anchor="middle" fill="#666666">1G</text>
+<line x1="72" x2="570" y1="364" y2="364" stroke="#666666"/>
+<text x="321.0" y="406" text-anchor="middle" fill="#191919">bytes (log)</text>
+<text transform="translate(18 206.0) rotate(-90)" text-anchor="middle" fill="#191919">ns per op (log)</text>
+<path d="M72.0,358.4 L88.2,358.4 L99.7,358.4 L115.9,358.4 L127.3,358.5 L143.5,358.5 L155.0,358.5 L171.2,357.9 L182.7,358.4 L198.9,358.3 L210.3,358.4 L226.5,280.6 L238.0,277.9 L254.2,277.2 L265.7,277.0 L281.9,276.6 L293.3,276.5 L309.5,276.7 L321.0,276.0 L337.2,272.1 L348.7,267.2 L364.9,266.3 L376.3,221.7 L392.5,194.3 L404.0,183.6 L420.2,149.6 L431.7,142.2 L447.9,141.2 L459.3,143.5 L475.5,141.3 L487.0,141.7 L503.2,140.9 L514.7,140.6 L530.9,139.8 L542.3,140.6 L558.5,140.5 L570.0,139.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="72.0" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=4K: 1.131 ns/op, rcv 0.1%</title></circle>
+<circle cx="88.2" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=6,144: 1.131 ns/op, rcv 0.2%</title></circle>
+<circle cx="99.7" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=8K: 1.129 ns/op, rcv 0.2%</title></circle>
+<circle cx="115.9" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=12.288k: 1.129 ns/op, rcv 0.2%</title></circle>
+<circle cx="127.3" cy="358.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=16K: 1.128 ns/op, rcv 0.2%</title></circle>
+<circle cx="143.5" cy="358.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=24.576k: 1.128 ns/op, rcv 0.2%</title></circle>
+<circle cx="155.0" cy="358.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=32K: 1.127 ns/op, rcv 0.3%</title></circle>
+<circle cx="171.2" cy="357.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=49.152k: 1.143 ns/op, rcv 0.8%</title></circle>
+<circle cx="182.7" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=64K: 1.129 ns/op, rcv 0.5%</title></circle>
+<circle cx="198.9" cy="358.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=98.304k: 1.132 ns/op, rcv 0.5%</title></circle>
+<circle cx="210.3" cy="358.4" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=128K: 1.13 ns/op, rcv 0.8%</title></circle>
+<circle cx="226.5" cy="280.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=196.608k: 6.191 ns/op, rcv 0.6%</title></circle>
+<circle cx="238.0" cy="277.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=256K: 6.564 ns/op, rcv 0.8%</title></circle>
+<circle cx="254.2" cy="277.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=393.216k: 6.674 ns/op, rcv 0.7%</title></circle>
+<circle cx="265.7" cy="277.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=512K: 6.705 ns/op, rcv 0.7%</title></circle>
+<circle cx="281.9" cy="276.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=786.432k: 6.757 ns/op, rcv 1.1%</title></circle>
+<circle cx="293.3" cy="276.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=1M: 6.773 ns/op, rcv 2.2%</title></circle>
+<circle cx="309.5" cy="276.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=1572.86k: 6.745 ns/op, rcv 0.4%</title></circle>
+<circle cx="321.0" cy="276.0" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=2M: 6.843 ns/op, rcv 1.4%</title></circle>
+<circle cx="337.2" cy="272.1" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=3145.73k: 7.45 ns/op, rcv 5.3% noisy</title></circle>
+<circle cx="348.7" cy="267.2" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=4M: 8.305 ns/op, rcv 4.1% noisy</title></circle>
+<circle cx="364.9" cy="266.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=6291.46k: 8.455 ns/op, rcv 6.3% noisy</title></circle>
+<circle cx="376.3" cy="221.7" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=8M: 22.43 ns/op, rcv 17.2% noisy</title></circle>
+<circle cx="392.5" cy="194.3" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=12.5829M: 40.88 ns/op, rcv 16.7% noisy</title></circle>
+<circle cx="404.0" cy="183.6" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=16M: 51.61 ns/op, rcv 21.4% noisy</title></circle>
+<circle cx="420.2" cy="149.6" r="4" fill="#ffffff" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=25.1658M: 108.5 ns/op, rcv 15.5% noisy</title></circle>
+<circle cx="431.7" cy="142.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=32M: 127.4 ns/op, rcv 2.4%</title></circle>
+<circle cx="447.9" cy="141.2" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=50.3316M: 130.4 ns/op, rcv 3.0%</title></circle>
+<circle cx="459.3" cy="143.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=64M: 124.1 ns/op, rcv 1.8%</title></circle>
+<circle cx="475.5" cy="141.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=100.663M: 130.1 ns/op, rcv 1.8%</title></circle>
+<circle cx="487.0" cy="141.7" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=128M: 128.9 ns/op, rcv 0.9%</title></circle>
+<circle cx="503.2" cy="140.9" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=201.327M: 131.3 ns/op, rcv 1.8%</title></circle>
+<circle cx="514.7" cy="140.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=256M: 132 ns/op, rcv 1.9%</title></circle>
+<circle cx="530.9" cy="139.8" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=402.653M: 134.3 ns/op, rcv 1.6%</title></circle>
+<circle cx="542.3" cy="140.6" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=512M: 132.1 ns/op, rcv 1.2%</title></circle>
+<circle cx="558.5" cy="140.5" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=805.306M: 132.5 ns/op, rcv 2.1%</title></circle>
+<circle cx="570.0" cy="139.3" r="4" fill="#257de0" stroke="#257de0" stroke-width="2"><title>latency/random  bytes=1G: 135.9 ns/op, rcv 1.2%</title></circle>
+<text x="752" y="416" text-anchor="end" font-size="10" fill="#666666">hollow point: noisy or invalid sample</text>
+</svg>
